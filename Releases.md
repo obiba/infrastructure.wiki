@@ -64,3 +64,5 @@ mvn release:prepare
 > * save and publish
 
 6. Update the corresponding docker with the new application version/branch
+
+7. Update the download links in the corresponding [obiba.org](https://www.obiba.org) application download page.
