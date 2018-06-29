@@ -1,6 +1,8 @@
 ## Perform Release
 
-Follow the example of releasing magma 1.17.0
+### Library
+
+Follow the example of releasing magma 1.17.0:
 
 1. Create a release branch and increment master version
 
@@ -15,6 +17,46 @@ git checkout magma-1.17.x
 mvn release:prepare
 ```
 
+> * release version: `1.17.0`
+> * release tag: `1.17.0`
+> * new development version: `1.17-SNAPSHOT`
+
+3. Let [Travis-ci](https://travis-ci.org/obiba/) build and deploy the tag to [Bintray maven repository](https://bintray.com/obiba/maven)
+
+### Application
+
+Follow the example of releasing opal 2.11.0:
+
+1. Create a release branch and increment master version
+
+```
+mvn release:branch -DbranchName=opal-2.11.x
+```
+
+2. Switch to release branch and perform release
+
+```
+git pull
+git checkout opal-2.11.x
+mvn release:prepare
+```
+
+> * release version: `2.11.0`
+> * release tag: `2.11.0`
+> * new development version: `2.11-SNAPSHOT`
+
+
 3. Let [Travis-ci](https://travis-ci.org/obiba/) build and deploy the tag to [Bintray maven repository](https://bintray.com/obiba/maven) + make the GitHub release with application packages
 
-4. Deploy application packages to [Bintray debian repository](https://bintray.com/obiba/deb) and [Bintray RPM repository](https://bintray.com/obiba/rpm)
+4. Deploy Debian application package to [Bintray debian repository](https://bintray.com/obiba/deb) 
+
+> * create a bintray application version
+> * download debian file from GitHub release
+> * enter: distribution name is *all*, component name is *main* and architecture name is *all*
+> * upload debian file
+
+5. Deploy RPM application package to [Bintray RPM repository](https://bintray.com/obiba/rpm)
+
+> * create a bintray application version
+> * download rpm file from GitHub release
+> * upload rpm file
