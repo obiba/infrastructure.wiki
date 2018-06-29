@@ -62,3 +62,5 @@ mvn release:prepare
 > * download rpm file from GitHub release
 > * upload rpm file
 > * save and publish
+
+6. Update the corresponding docker with the new application version/branch
