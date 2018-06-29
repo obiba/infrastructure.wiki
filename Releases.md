@@ -1,9 +1,11 @@
 ## Perform Release
 
+Follow the example of releasing magma 1.17.0
+
 1. Create a release branch and increment master version
 
 ```
-mvn release:branch -DbranchName=magma-1.7.x
+mvn release:branch -DbranchName=magma-1.17.x
 ```
 
 2. Switch to release branch and perform release
