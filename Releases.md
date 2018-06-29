@@ -1,4 +1,4 @@
-# Perform Release
+## Perform Release
 
 1. Create a release branch and increment master version
 
@@ -12,3 +12,4 @@ mvn release:branch -DbranchName=magma-1.7.x
 git checkout magma-1.17.x
 mvn release:prepare
 ```
+3. Let [Travis-ci](https://travis-ci.org/obiba/) build and deploy the tag to [Bintray maven repository](https://bintray.com/obiba/maven) + make the GitHub release with application packages
