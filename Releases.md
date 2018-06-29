@@ -54,9 +54,11 @@ mvn release:prepare
 > * download debian file from GitHub release
 > * enter: distribution name is *all*, component name is *main* and architecture name is *all*
 > * upload debian file
+> * save and publish
 
 5. Deploy RPM application package to [Bintray RPM repository](https://bintray.com/obiba/rpm)
 
 > * create a bintray application version
 > * download rpm file from GitHub release
 > * upload rpm file
+> * save and publish
