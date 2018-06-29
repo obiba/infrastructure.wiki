@@ -1,6 +1,4 @@
-# Conventions
-
-## Perform Release
+# Perform Release
 
 1. Create a release branch and increment master version
 
@@ -12,5 +10,5 @@ mvn release:branch -DbranchName=magma-1.7.x
 
 ```
 git checkout magma-1.17.x
-mvn release:prepare release:perform
+mvn release:prepare
 ```
