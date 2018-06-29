@@ -1,1 +1,1 @@
-Welcome to the conventions wiki!
+Welcome to the OBiBa infrastructure wiki!
