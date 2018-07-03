@@ -1,21 +1,41 @@
-# Summary
+## Summary
 
-# Rational
+*Describe what the specification is about and give a summary of the technical implications.*
 
-# User Stories
+## Rational
 
-Describe simply who is doing what and how to obtain the result.
+*This should cover the why: why is this change being proposed or feature being implemented. This should not simply state "because the user
+wants it". If it's a user requirement, it should describe the user's rationale.*
 
-# Scope
+## User Stories
 
-# Design and Implementation Plan
+*Describe simply who is doing what and how to obtain the result.*
 
-## Domain
+| #   | Who           | What          | How           | Result        |
+| --- | ------------- | ------------- | ------------- | ------------- |
+| 1   |               |               |               |               |
+| 2   |               |               |               |               |
+| ... |               |               |               |               |
 
-## Web Services
+## Scope
 
-# UI Mockups
+*Affected technical material.*
 
-# Test/Demo Plan
+## Design and Implementation Plan
 
-# Unresolved Issues
+*This section should describe a plan of action (the "how") to implement the changes discussed.*
+
+### Domain
+
+### Web Services
+
+### UI Mockups
+
+## Test/Demo Plan
+
+*How can the feature be tested or demonstrated. It is important to describe this in fairly great details so anyone can perform the demo or test.*
+
+## Unresolved Issues
+
+*This should highlight any issues that should be addressed in further specifications, and not problems with the specification itself; since any
+specification with problems cannot be approved.*
