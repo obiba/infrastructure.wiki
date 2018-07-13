@@ -23,6 +23,13 @@ mvn release:prepare
 
 3. Let [Travis-ci](https://travis-ci.org/obiba/) build and deploy the tag to [Bintray maven repository](https://bintray.com/obiba/maven)
 
+4. Clean-up
+
+```
+find . | grep releaseBackup$ | xargs rm
+rm release.properties
+```
+
 ### Application
 
 Follow the example of releasing opal 2.11.0:
@@ -48,7 +55,14 @@ mvn release:prepare
 
 3. Let [Travis-ci](https://travis-ci.org/obiba/) build and deploy the tag to [Bintray maven repository](https://bintray.com/obiba/maven) + make the GitHub release with application packages
 
-4. Deploy Debian application package to [Bintray debian repository](https://bintray.com/obiba/deb) 
+4. Clean-up
+
+```
+find . | grep releaseBackup$ | xargs rm
+rm release.properties
+```
+
+5. Deploy Debian application package to [Bintray debian repository](https://bintray.com/obiba/deb) 
 
 > * create a bintray application version
 > * download debian file from GitHub release
@@ -56,13 +70,13 @@ mvn release:prepare
 > * upload debian file
 > * save and publish
 
-5. Deploy RPM application package to [Bintray RPM repository](https://bintray.com/obiba/rpm)
+6. Deploy RPM application package to [Bintray RPM repository](https://bintray.com/obiba/rpm)
 
 > * create a bintray application version
 > * download rpm file from GitHub release
 > * upload rpm file
 > * save and publish
 
-6. Update the corresponding docker with the new application version/branch
+7. Update the corresponding docker with the new application version/branch
 
-7. Update the download links in the corresponding [obiba.org](https://www.obiba.org) application download page.
+8. Update the download links in the corresponding [obiba.org](https://www.obiba.org) application download page.
