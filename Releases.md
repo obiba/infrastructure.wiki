@@ -77,6 +77,12 @@ rm release.properties
 > * upload rpm file
 > * save and publish
 
-7. Update the corresponding docker with the new application version/branch
+7. Recalculate RPM repository signing, because of a bug in Bintray. Follow the [Schedule Metadata Calculation](https://bintray.com/docs/api/#calc_metadata) instructions:
 
-8. Update the download links in the corresponding [obiba.org](https://www.obiba.org) application download page.
+```
+curl -u<username>:<token> -XPOST "https://api.bintray.com/calc_metadata/obiba/rpm"
+```
+
+8. Update the corresponding docker with the new application version/branch
+
+9. Update the download links in the corresponding [obiba.org](https://www.obiba.org) application download page.
