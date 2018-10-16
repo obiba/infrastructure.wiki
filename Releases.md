@@ -86,3 +86,5 @@ curl -u<username>:<token> -XPOST "https://api.bintray.com/calc_metadata/obiba/rp
 8. Update the corresponding docker with the new application version/branch
 
 9. Update the download links in the corresponding [obiba.org](https://www.obiba.org) application download page.
+
+10. Publish [the release news on obiba.org](https://www.obiba.org/pages/news/).
