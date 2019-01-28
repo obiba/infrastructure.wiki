@@ -32,8 +32,6 @@ rm release.properties
 
 ### Application
 
-Follow the example of releasing opal 2.11.0:
-
 1. Create a release branch and increment master version
 
 ```
@@ -51,7 +49,6 @@ mvn release:prepare
 > * release version: `2.11.0`
 > * release tag: `2.11.0`
 > * new development version: `2.11-SNAPSHOT`
-
 
 3. Let [Travis-ci](https://travis-ci.org/obiba/) build and deploy the tag to [Bintray maven repository](https://bintray.com/obiba/maven) + make the GitHub release with application packages
 
@@ -88,3 +85,40 @@ curl -u<username>:<token> -XPOST "https://api.bintray.com/calc_metadata/obiba/rp
 9. Update the download links in the corresponding [obiba.org](https://www.obiba.org) application download page.
 
 10. Publish [the release news on obiba.org](https://www.obiba.org/pages/news/).
+
+### Plugin
+
+Follow the example of releasing opal-datasource-readr 1.0.0:
+
+1. Create a release branch and increment master version
+
+```
+mvn release:branch -DbranchName=opal-datasource-readr-1.0.x
+```
+
+2. Switch to release branch and perform release
+
+```
+git pull
+git checkout opal-datasource-readr-1.0.x
+mvn release:prepare
+```
+
+> * release version: `1.0.0`
+> * release tag: `1.0.0`
+> * new development version: `1.0-SNAPSHOT`
+
+3. Let [Travis-ci](https://travis-ci.com/obiba/) build and deploy the GitHub release with plugin package
+
+4. Clean-up
+
+```
+find . | grep releaseBackup$ | xargs rm
+rm release.properties
+```
+
+5. Update [plugins index](https://github.com/obiba/plugins/blob/gh-pages/plugins.json) manually.
+
+6. Verify that all works in your local instance of the application that hosts the plugin.
+
+7. Update the corresponding application docker with the installation of the released plugin.
