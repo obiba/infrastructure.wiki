@@ -122,3 +122,28 @@ rm release.properties
 6. Verify that all works in your local instance of the application that hosts the plugin.
 
 7. Update the corresponding application docker with the installation of the released plugin.
+
+### R Package
+
+Follow the example of releasing opalr 1.0.0:
+
+0. Ensure system dependencies
+
+```
+sudo apt-get install texinfo texlive-fonts-extra
+```
+
+1. Build and check package for CRAN
+
+```
+R CMD build opalr
+R CMD check --as-cran opalr_1.0.0.tar.gz
+```
+
+2. Submit to CRAN
+
+Fix any issues reported by [CRAN Submit](https://cran.r-project.org/submit.html).
+
+3. Delpoy in OBiBa CRAN
+
+The [OBiBa CRAN](https://cran.obiba.org/) are [GH pages](https://github.com/obiba/cran/tree/gh-pages). Use the *Makefile* to update site.
