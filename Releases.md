@@ -74,6 +74,18 @@ rm release.properties
 > * upload rpm file
 > * save and publish
 
+Alternative Script to deploy to bintray
+```
+#!/bin/bash
+APP=mica2
+VERSION=4.4.3
+
+wget https://github.com/obiba/${APP}/releases/download/${VERSION}/${APP}-${VERSION}-1.noarch.rpm
+curl -u<tonnom>:<tonmotdepasse> -XPUT https://obiba.jfrog.io/artifactory/rpm-local/ -T ${APP}-${VERSION}-1.noarch.rpm
+wget https://github.com/obiba/${APP}/releases/download/${VERSION}/${APP}_${VERSION}_all.deb
+curl -u<tonnom>:<tonmotdepasse> -XPUT "https://obiba.jfrog.io/artifactory/debian-local/pool/${APP}_${VERSION}_all.deb;deb.distribution=all;deb.component=main;deb.architecture=all" -T ${APP}_${VERSION}_all.deb
+```
+
 7. Recalculate RPM repository signing, because of a bug in Bintray. Follow the [Schedule Metadata Calculation](https://bintray.com/docs/api/#calc_metadata) instructions:
 
 ```
